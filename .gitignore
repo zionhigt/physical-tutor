@@ -1,0 +1,7 @@
+node_modules/
+dist/
+# Données de séance (bus, panneaux, sauvegardes) : propres à l'apprenant.
+sessions/
+# Résultats des tests e2e (Playwright).
+test-results/
+playwright-report/
