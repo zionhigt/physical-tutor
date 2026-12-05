@@ -1,0 +1,700 @@
+:root {
+  --bg: #eef0f3;
+  --surface: #ffffff;
+  --surface-muted: #f7f8fa;
+  --border: #d9dde3;
+  --divider: #e4e7ec;
+  --text: #1a1d23;
+  --text-muted: #5b6170;
+  --neutral: #9aa1ad;
+  --grip: #b7bdc7;
+  --grid: #edeff3;
+  --grid-empty: #f4f5f7;
+
+  --user: #2450d8;
+  --user-strong: #1a3ba8;
+  --user-soft: #f2f5fd;
+  --agent: #b4530a;
+  --agent-soft: #fdf6f0;
+
+  --shadow-pop: 0 8px 24px rgba(20, 24, 32, 0.12);
+  --font: Inter, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+}
+
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--user);
+}
+
+a:hover {
+  color: var(--user-strong);
+}
+
+:focus-visible {
+  outline: 2px solid var(--user);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- Mise en page ------------------------------------------------------- */
+
+/* L'interface tient exactement dans la fenêtre : aucun défilement de la page. */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.app {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+
+.app__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 0 4px;
+}
+
+.app__header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.app__main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.workspace {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 160px;
+  display: flex;
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background: var(--neutral);
+}
+
+/* ---- Panneaux GeoGebra -------------------------------------------------- */
+
+.panel {
+  min-width: 0;
+}
+
+.panel--user {
+  flex: 0 0 var(--split, 50%);
+}
+
+.panel--agent {
+  flex: 1 1 0;
+}
+
+.panel--user .dot {
+  background: var(--user);
+}
+
+.panel--agent .dot {
+  background: var(--agent);
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 49px;
+  padding: 8px 10px 8px 14px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.panel__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.panel__title h2,
+.console__head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.panel__file {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panel__actions {
+  position: relative;
+  display: flex;
+  gap: 6px;
+}
+
+.btn {
+  height: 32px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--surface-muted);
+}
+
+.btn svg {
+  flex-shrink: 0;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 5;
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-pop);
+}
+
+.menu__item {
+  height: 40px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--surface);
+  text-align: left;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.menu__item:hover {
+  background: var(--user-soft);
+}
+
+.menu__name {
+  font-family: var(--mono);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu__when {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.panel__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+
+.graph {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--surface);
+}
+
+.panel--user .graph {
+  color: var(--user);
+}
+
+.panel--agent .graph {
+  color: var(--agent);
+}
+
+/* ---- Poignée de redimensionnement --------------------------------------- */
+
+.splitter {
+  flex: 0 0 16px;
+  align-self: stretch;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.splitter--horizontal {
+  flex: 0 0 16px;
+  align-self: stretch;
+  cursor: row-resize;
+}
+
+.splitter__grip {
+  width: 4px;
+  height: 44px;
+  border-radius: 2px;
+  background: var(--grip);
+}
+
+.splitter:hover .splitter__grip {
+  background: var(--neutral);
+}
+
+.splitter.is-dragging .splitter__grip {
+  background: var(--user);
+}
+
+.splitter--horizontal .splitter__grip {
+  width: 44px;
+  height: 4px;
+}
+
+/* Console réduite au minimum : titre et zone de saisie, sans l'historique. */
+.console.is-collapsed .console__log {
+  display: none;
+}
+
+/* ---- Notification ------------------------------------------------------- */
+
+.toast-region {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--surface);
+  font-size: 13px;
+}
+
+/* ---- Console ------------------------------------------------------------ */
+
+.console {
+  flex: 0 0 260px;
+}
+
+.console__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.console__log {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.avatar {
+  flex: 0 0 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.msg--agent .avatar {
+  background: var(--agent-soft);
+  color: var(--agent);
+}
+
+.msg--user .avatar {
+  background: var(--user-soft);
+  color: var(--user);
+}
+
+.msg__body {
+  min-width: 0;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prose {
+  white-space: pre-line;
+}
+
+.formula {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 6px 12px;
+  overflow-x: auto;
+  border-radius: 6px;
+  background: var(--surface-muted);
+}
+
+.composer {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 10px;
+  border-top: 1px solid var(--divider);
+}
+
+.composer textarea {
+  flex: 1 1 auto;
+  height: 44px;
+  padding: 11px 12px;
+  resize: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.composer textarea:focus-visible {
+  outline-offset: -1px;
+}
+
+.btn-primary {
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--user);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--user-strong);
+}
+
+/* ---- Écrans étroits : panneaux empilés ---------------------------------- */
+
+@media (max-width: 900px) {
+  /* Panneaux empilés : la page défile normalement. */
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+  }
+
+  .app {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .app__main {
+    gap: 12px;
+  }
+
+  .workspace {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .panel--user,
+  .panel--agent {
+    flex: 0 0 auto;
+    min-height: 360px;
+  }
+
+  .splitter {
+    display: none;
+  }
+
+  .console {
+    flex-basis: 360px;
+  }
+}
+
+/* Fenêtres basses (portables) : la console cède de la place aux panneaux. */
+@media (min-width: 901px) and (max-height: 760px) {
+  .console {
+    flex-basis: 200px;
+  }
+}
+
+/* ---- Branchement : thème, GeoGebra, messages typés ----------------------- */
+
+.theme-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.theme-picker select {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.graph {
+  position: relative;
+  overflow: hidden;
+}
+
+.ggb {
+  position: absolute;
+  inset: 0;
+}
+
+.ggb__error {
+  position: absolute;
+  inset: auto 12px 12px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--surface-muted);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Panneau agent en lecture seule : la vue algèbre ne reçoit plus les clics, mais défile encore. */
+.panel--agent .algebraView {
+  pointer-events: none;
+}
+
+/* Bac à sable de l'agent : invisible, mais avec une vraie taille. */
+.ggb-sandbox {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: 800px;
+  height: 600px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.menu__empty {
+  margin: 0;
+  padding: 10px 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.console__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.dot.is-busy {
+  background: var(--agent);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.dot.is-offline {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--neutral);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot.is-busy {
+    animation: none;
+  }
+}
+
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown p,
+.markdown ul,
+.markdown ol {
+  margin: 0 0 6px;
+}
+
+.markdown ul,
+.markdown ol {
+  padding-left: 20px;
+}
+
+.markdown .formula {
+  display: block;
+  width: fit-content;
+  margin: 6px 0;
+}
+
+.msg__kind {
+  align-self: flex-start;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--agent-soft);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--agent);
+}
+
+.msg--exercise .msg__body {
+  padding: 10px 12px;
+  border: 1px solid var(--divider);
+  border-left: 3px solid var(--agent);
+  border-radius: 8px;
+}
+
+.log-sep {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.log-sep::before,
+.log-sep::after {
+  content: '';
+  flex: 1 1 auto;
+  border-top: 1px solid var(--divider);
+}
+
+.log-note {
+  padding-left: 34px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.log-note--agent {
+  color: var(--agent);
+}
+
+.log-note--error {
+  color: #b42318;
+}
+
+.thought {
+  margin-left: 34px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.thought summary {
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.thought .markdown {
+  margin-top: 6px;
+  padding-left: 10px;
+  border-left: 2px solid var(--divider);
+}
+
+.composer textarea:disabled,
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
